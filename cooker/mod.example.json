@@ -1,0 +1,32 @@
+{
+  "_comment": "Copy this file as mod.json and edit the paths. Pass its location to Cook-Mod.ps1 with -Config. Follow the cooking guide for the command to run from your kit folder.",
+
+  "modName": "MyMod",
+  "_modName": "Letters, digits and underscores. Names the output files: MyMod_P.pak/.ucas/.utoc and MyModDiscovery_P.pak.",
+
+  "project": "D:/MyModProject/MyModProject.uproject",
+  "engine": "C:/Program Files/Epic Games/UE_5.3",
+  "_engine": "The engine folder, not the Binaries folder. UnrealEditor-Cmd.exe and UnrealPak.exe are found under it.",
+
+  "retoc": "C:/tools/retoc/retoc.exe",
+  "_retoc": "retoc builds the IoStore container the game reads. Download it once; it is a single executable.",
+
+  "packages": [
+    "/Game/Mods/MyMod/DA_MyModModInfo"
+  ],
+  "_packages": "Every non-map asset to cook, as a /Game path with no object suffix. List them all: only what is named here is cooked.",
+
+  "maps": [],
+  "_maps": "Interior mods only. The base map and its four sublevels, e.g. /Game/Maps/VerticalSlice/L_MyRoom01 plus _Li, _Env, _VFX, _SD.",
+
+  "discover": [
+    "/Game/Mods/MyMod/DA_MyModModInfo"
+  ],
+  "_discover": "The packages the loader's asset-registry scan must see: your PDA_ModInfo data asset, and each map for an interior mod. Must be a subset of packages/maps.",
+
+  "esp": "",
+  "_esp": "Optional path to your .esp. When set it is copied into the release so players get plugin and container together. They still have to enable it in Plugins.txt.",
+
+  "output": "D:/MyModProject/Release/MyMod-1.0",
+  "_output": "Must not already exist. Cook-Mod.ps1 fills it with the OblivionRemastered folder players install, a manifest and SHA256SUMS.txt."
+}
