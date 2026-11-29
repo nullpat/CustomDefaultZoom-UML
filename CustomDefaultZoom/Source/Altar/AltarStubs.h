@@ -87,6 +87,18 @@ class ALTAR_API UVLegacyMapMenu : public UUserWidget
 public:
 	UFUNCTION(BlueprintCallable, BlueprintImplementableEvent, Category = "Altar")
 	void RequestSwitchPage(uint8 Page);
+
+	UFUNCTION(BlueprintCallable, Category = "Altar")
+	UUserWidget* GetWorldMapPage() const { return nullptr; }
+};
+
+UCLASS(BlueprintType)
+class ALTAR_API UVAltarNavigableSlider : public UUserWidget
+{
+	GENERATED_BODY()
+public:
+	UFUNCTION(BlueprintCallable, Category = "Altar")
+	void SetValue(float Value) {}
 };
 
 UCLASS(BlueprintType)
@@ -105,4 +117,13 @@ public:
 
 	UFUNCTION(BlueprintCallable, Category = "Altar")
 	bool GetIsPaintSpaceGeometryValid() const { return false; }
+
+	UFUNCTION(BlueprintCallable, Category = "Altar")
+	FVector2D GetPlayerPosition() const { return FVector2D::ZeroVector; }
+
+	UFUNCTION(BlueprintCallable, Category = "Altar")
+	float GetCurrentZoomValue() const { return 1.0f; }
+
+	UFUNCTION(BlueprintCallable, Category = "Altar")
+	void SetMapZoom(float Zoom, bool bSmooth) {}
 };
