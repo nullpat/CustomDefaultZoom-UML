@@ -21,14 +21,18 @@ The four steps it runs, and why each one is there:
 Nothing here writes to the game. -Install is deliberately not offered: copying into a live game
 folder is the author's decision, made with the game closed.
 
+.PARAMETER Config
+Path to the JSON config. See mod.example.json for every field.
+
 .PARAMETER Output
 Overrides the config's "output" folder. Must not already exist.
 
 .EXAMPLE
-pwsh -File Cook-Mod.ps1
+pwsh -File Cook-Mod.ps1 -Config .\mod.json
 #>
 [CmdletBinding()]
 param(
+    [Parameter(Mandatory)][string]$Config,
     [string]$Output
 )
 $ErrorActionPreference = 'Stop'
@@ -40,7 +44,7 @@ function Get-Field($object, [string]$name, $fallback = $null) {
     return $fallback
 }
 
-$configPath = Join-Path $PSScriptRoot 'mod.json'
+$configPath = [IO.Path]::GetFullPath($Config)
 if (-not (Test-Path -LiteralPath $configPath -PathType Leaf)) { throw "Config not found: $configPath" }
 $cfg = Get-Content -LiteralPath $configPath -Raw | ConvertFrom-Json
 

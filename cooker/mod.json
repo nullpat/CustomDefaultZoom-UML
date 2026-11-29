@@ -1,0 +1,21 @@
+{
+  "modName": "CustomDefaultZoom",
+  "project": "C:/Repos/CustomDefaultZoom-UML/CustomDefaultZoom/CustomDefaultZoom.uproject",
+  "engine": "C:/Program Files/Epic Games/UE_5.3",
+  "retoc": "C:/Users/nullpat/.cargo/bin/retoc.exe",
+  "packages": [
+    "/Game/Mods/CustomDefaultZoom/DA_CustomDefaultZoomModInfo",
+    "/Game/Mods/CustomDefaultZoom/BP_CustomDefaultZoomActor",
+    "/Game/Mods/CustomDefaultZoom/IA_CustomDefaultZoom_Map",
+    "/Game/Mods/CustomDefaultZoom/IMC_CustomDefaultZoom"
+  ],
+  "maps": [],
+  "discover": [
+    "/Game/Mods/CustomDefaultZoom/DA_CustomDefaultZoomModInfo"
+  ],
+  "esp": "",
+  "output": "C:/Repos/CustomDefaultZoom-UML/Release/CustomDefaultZoom-1.0",
+  "deploy": "C:/Games/Oblivion Remastered/OblivionRemastered/Content/Paks/~mods"
+}
+
+

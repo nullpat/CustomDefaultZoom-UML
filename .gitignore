@@ -1,0 +1,53 @@
+# Unreal Engine
+Binaries/
+Build/
+DerivedDataCache/
+Intermediate/
+Saved/
+Releases/
+*.VC.db
+*.opensdf
+*.opendb
+*.sdf
+*.sln
+*.suo
+*.xcodeproj
+*.xcworkspace
+*.pdb
+*.obj
+*.lib
+*.exp
+*.dll
+*.exe
+
+# Visual Studio / JetBrains Rider
+.vs/
+.vscode/
+.idea/
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+*.user
+*.userosscache
+*.sln.docstates
+ipch/
+x64/
+Debug/
+Release/
+
+# Cooked / Packaged Mod Outputs
+*.pak
+*.utoc
+*.ucas
+*.zip
+
+# UE4SS Logs & Temp
+UE4SS.log
+UE4SS*.log
+*.tmp
+*.bak
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
