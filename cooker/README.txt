@@ -13,10 +13,10 @@ Cooks the assets listed in your config, packs the .pak, .ucas and .utoc
 files, creates the discovery pak and writes checksums for the release.
 Requires PowerShell 7, Unreal Engine 5.3.2 and retoc.
 
-Copy cooker\mod.example.json to mod.json, then edit the paths and package
-lists for your project. Close the editor and run:
+Copy cooker\mod.example.json to cooker\mod.json, then edit the paths and package
+lists for your project. Close the editor and from your project root run:
 
-  pwsh -File cooker\Cook-Mod.ps1 -Config .\mod.json
+  pwsh -File cooker\Cook-Mod.ps1 -Config cooker\mod.json
 
 Use a new output folder for each build. The script refuses to overwrite an
 existing one. It keeps the cook log, packing files and other build output

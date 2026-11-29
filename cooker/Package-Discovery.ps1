@@ -84,7 +84,7 @@ $mount = "../../../OblivionRemastered/Content/$rootRelative/"
 $headers = foreach ($package in $selected) {
     $relative = $package.Substring('/Game/'.Length)
     $stem = Join-Path $CookedContentRoot ($relative -replace '/', '\')
-    $candidates = @("$stem.uasset", "$stem.umap") | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf }
+    $candidates = @(@("$stem.uasset", "$stem.umap") | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf })
     if (@($candidates).Count -ne 1) {
         throw "Expected exactly one cooked header for $package under $CookedContentRoot. Cook it first."
     }
@@ -94,7 +94,7 @@ $headers = foreach ($package in $selected) {
         Source   = $candidates[0]
         Target   = "$mount$suffix"
         Relative = $suffix
-        Sha256   = (Get-FileHash -LiteralPath $candidates[0] -Algorithm SHA256).Hash
+        Sha256   = (Get-FileHash -LiteralPath @($candidates)[0] -Algorithm SHA256).Hash
     }
 }
 

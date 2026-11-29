@@ -28,5 +28,8 @@
   "_esp": "Optional path to your .esp. When set it is copied into the release so players get plugin and container together. They still have to enable it in Plugins.txt.",
 
   "output": "D:/MyModProject/Release/MyMod-1.0",
-  "_output": "Must not already exist. Cook-Mod.ps1 fills it with the OblivionRemastered folder players install, a manifest and SHA256SUMS.txt."
+  "_output": "Must not already exist. Cook-Mod.ps1 fills it with the OblivionRemastered folder players install, a manifest and SHA256SUMS.txt.",
+
+  "deploy": "C:/Program Files (x86)/Steam/steamapps/common/Oblivion Remastered/OblivionRemastered/Content/Paks/~mods",
+  "_deploy": "Optional path to your game install's ~mods folder for auto deploying"
 }

@@ -21,18 +21,14 @@ The four steps it runs, and why each one is there:
 Nothing here writes to the game. -Install is deliberately not offered: copying into a live game
 folder is the author's decision, made with the game closed.
 
-.PARAMETER Config
-Path to the JSON config. See mod.example.json for every field.
-
 .PARAMETER Output
 Overrides the config's "output" folder. Must not already exist.
 
 .EXAMPLE
-pwsh -File Cook-Mod.ps1 -Config .\mod.json
+pwsh -File Cook-Mod.ps1
 #>
 [CmdletBinding()]
 param(
-    [Parameter(Mandatory)][string]$Config,
     [string]$Output
 )
 $ErrorActionPreference = 'Stop'
@@ -44,7 +40,7 @@ function Get-Field($object, [string]$name, $fallback = $null) {
     return $fallback
 }
 
-$configPath = [IO.Path]::GetFullPath($Config)
+$configPath = Join-Path $PSScriptRoot 'mod.json'
 if (-not (Test-Path -LiteralPath $configPath -PathType Leaf)) { throw "Config not found: $configPath" }
 $cfg = Get-Content -LiteralPath $configPath -Raw | ConvertFrom-Json
 
@@ -57,6 +53,7 @@ $packages = @(Get-Field $cfg 'packages' @())
 $maps = @(Get-Field $cfg 'maps' @())
 $discover = @(Get-Field $cfg 'discover' @())
 $esp = [string](Get-Field $cfg 'esp' '')
+$deploy = [string](Get-Field $cfg 'deploy' '')
 $outRoot = if ($Output) { $Output } else { [string](Get-Field $cfg 'output') }
 $outRoot = [IO.Path]::GetFullPath($outRoot)
 
@@ -71,6 +68,7 @@ foreach ($tool in @($project, $editorCmd, $unrealPak, $retoc)) {
     if (-not (Test-Path -LiteralPath $tool -PathType Leaf)) { throw "Required input not found: $tool" }
 }
 if ($esp -and -not (Test-Path -LiteralPath $esp -PathType Leaf)) { throw "esp not found: $esp" }
+$outRoot = "$outRoot-$(Get-Date -Format 'yyyyMMdd-HHmmss')"
 if (Test-Path -LiteralPath $outRoot) { throw "Output already exists; build into a fresh folder: $outRoot" }
 
 # The cook writes into the project's Saved folder. An editor holding the same project serialises
@@ -78,6 +76,11 @@ if (Test-Path -LiteralPath $outRoot) { throw "Output already exists; build into 
 $running = Get-CimInstance Win32_Process -Filter "Name='UnrealEditor.exe' OR Name='UnrealEditor-Cmd.exe'" |
            Where-Object { $_.CommandLine -and $_.CommandLine.Contains($project) }
 if ($running) { throw 'Save your work and close the editor for this project before cooking.' }
+if ($deploy) {
+    $deploy = [IO.Path]::GetFullPath($deploy)
+    $gameRunning = Get-CimInstance Win32_Process -Filter "Name LIKE 'OblivionRemastered%'" -ErrorAction SilentlyContinue
+    if ($gameRunning) { throw 'Close Oblivion Remastered before deploying.' }
+}
 
 $allPackages = @($packages + $maps | Sort-Object -Unique)
 foreach ($package in $allPackages) {
@@ -179,6 +182,16 @@ $manifest | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $outRo
     Set-Content -LiteralPath (Join-Path $outRoot 'SHA256SUMS.txt') -Encoding utf8
 
 Write-Output ''
+if ($deploy) {
+    New-Item -ItemType Directory -Force -Path $deploy | Out-Null
+    foreach ($fileName in @("${modName}_P.pak", "${modName}_P.ucas", "${modName}_P.utoc", "${modName}Discovery_P.pak")) {
+        $srcFile = Join-Path $paksOut $fileName
+        if (-not (Test-Path -LiteralPath $srcFile -PathType Leaf)) { throw "Expected output file missing: $srcFile" }
+        Copy-Item -LiteralPath $srcFile -Destination $deploy -Force
+    }
+    Write-Output "Deployed 4 files to: $deploy"
+}
+
 Write-Output "Done. Release folder: $outRoot"
 Write-Output "  Zip the OblivionRemastered folder; players drop it on their game folder."
 Write-Output "  Build record (logs, payload, pak response): $record -- keep it, do not ship it."
